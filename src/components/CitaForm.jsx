@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./CitaForm.css";
 
 const formularioInicial = {
   paciente_id: "",
@@ -70,7 +71,7 @@ function CitaForm({
   );
 
   return (
-    <form onSubmit={manejarEnvio}>
+    <form className="entity-form cita-form" onSubmit={manejarEnvio}>
       <h3>
         {citaSeleccionada
           ? "Editar cita"
@@ -159,15 +160,15 @@ function CitaForm({
         rows="4"
       />
 
-      <button type="submit">
+      <div className="form-actions"><button type="submit" className="btn-primary">
         {citaSeleccionada ? "Actualizar" : "Guardar"}
       </button>
 
       {citaSeleccionada && (
-        <button type="button" onClick={manejarCancelacion}>
+        <button className="btn-secondary" type="button" onClick={manejarCancelacion}>
           Cancelar
         </button>
-      )}
+      )}</div>
     </form>
   );
 }

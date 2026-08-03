@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./EspecialidadForm.css";
 
 const formularioInicial = {
   nombre: "",
@@ -60,7 +61,7 @@ function EspecialidadForm({
   }
 
   return (
-    <form onSubmit={manejarEnvio}>
+    <form className="entity-form especialidad-form" onSubmit={manejarEnvio}>
       <h3>
         {especialidadSeleccionada
           ? "Editar especialidad"
@@ -125,15 +126,15 @@ function EspecialidadForm({
         <option value="INACTIVA">INACTIVA</option>
       </select>
 
-      <button type="submit">
+      <div className="form-actions"><button type="submit" className="btn-primary">
         {especialidadSeleccionada ? "Actualizar" : "Guardar"}
       </button>
 
       {especialidadSeleccionada && (
-        <button type="button" onClick={manejarCancelacion}>
+        <button className="btn-secondary" type="button" onClick={manejarCancelacion}>
           Cancelar
         </button>
-      )}
+      )}</div>
     </form>
   );
 }

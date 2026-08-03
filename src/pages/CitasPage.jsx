@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./EntityPages.css";
 
 import CitaForm from "../components/CitaForm.jsx";
 import CitaTable from "../components/CitaTable.jsx";
@@ -128,8 +129,8 @@ function CitasPage() {
   }
 
   return (
-    <section>
-      <h2>Citas</h2>
+    <section className="page-section entity-page">
+      <div className="page-heading"><span className="page-kicker">AGENDA MÉDICA</span><h2>Gestión de citas</h2><p>Programa consultas y realiza seguimiento al estado de cada atención.</p></div>
 
       <CitaForm
         citaSeleccionada={citaSeleccionada}
@@ -148,7 +149,7 @@ function CitasPage() {
       )}
 
       {cargando ? (
-        <p>Cargando citas...</p>
+        <p className="loading-state">Cargando citas...</p>
       ) : (
         <CitaTable
           citas={citas}

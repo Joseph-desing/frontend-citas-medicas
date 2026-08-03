@@ -1,17 +1,18 @@
+import "./PacienteTable.css";
 function PacienteTable({
   pacientes,
   onEditar,
   onEliminar,
 }) {
   if (pacientes.length === 0) {
-    return <p>No existen pacientes registrados.</p>;
+    return <p className="empty-state">No existen pacientes registrados.</p>;
   }
 
   return (
-    <div>
+    <div className="table-card">
       <h3>Lista de pacientes</h3>
 
-      <table>
+      <div className="table-scroll"><table>
         <thead>
           <tr>
             <th>ID</th>
@@ -58,7 +59,7 @@ function PacienteTable({
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </div>
   );
 }

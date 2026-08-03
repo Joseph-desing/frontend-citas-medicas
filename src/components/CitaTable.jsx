@@ -1,17 +1,18 @@
+import "./CitaTable.css";
 function CitaTable({
   citas,
   onEditar,
   onEliminar,
 }) {
   if (citas.length === 0) {
-    return <p>No existen citas registradas.</p>;
+    return <p className="empty-state">No existen citas registradas.</p>;
   }
 
   return (
-    <div>
+    <div className="table-card">
       <h3>Lista de citas</h3>
 
-      <table>
+      <div className="table-scroll"><table>
         <thead>
           <tr>
             <th>ID</th>
@@ -50,7 +51,7 @@ function CitaTable({
                 ${Number(cita.precio_consulta).toFixed(2)}
               </td>
 
-              <td>{cita.estado}</td>
+              <td><span className={`status-badge ${cita.estado.toLowerCase()}`}>{cita.estado}</span></td>
 
               <td>
                 {cita.observaciones || "Sin observaciones"}
@@ -74,7 +75,7 @@ function CitaTable({
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </div>
   );
 }

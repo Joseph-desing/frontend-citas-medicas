@@ -1,17 +1,18 @@
+import "./EspecialidadTable.css";
 function EspecialidadTable({
   especialidades,
   onEditar,
   onEliminar,
 }) {
   if (especialidades.length === 0) {
-    return <p>No existen especialidades registradas.</p>;
+    return <p className="empty-state">No existen especialidades registradas.</p>;
   }
 
   return (
-    <div>
+    <div className="table-card">
       <h3>Lista de especialidades</h3>
 
-      <table>
+      <div className="table-scroll"><table>
         <thead>
           <tr>
             <th>ID</th>
@@ -40,7 +41,7 @@ function EspecialidadTable({
                   especialidad.precio_consulta
                 ).toFixed(2)}
               </td>
-              <td>{especialidad.estado}</td>
+              <td><span className={`status-badge ${especialidad.estado.toLowerCase()}`}>{especialidad.estado}</span></td>
 
               <td>
                 <button
@@ -60,7 +61,7 @@ function EspecialidadTable({
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </div>
   );
 }

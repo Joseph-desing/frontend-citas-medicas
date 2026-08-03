@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./EntityPages.css";
 
 import EspecialidadForm from "../components/EspecialidadForm.jsx";
 import EspecialidadTable from "../components/EspecialidadTable.jsx";
@@ -111,8 +112,8 @@ function EspecialidadesPage() {
   }
 
   return (
-    <section>
-      <h2>Especialidades</h2>
+    <section className="page-section entity-page">
+      <div className="page-heading"><span className="page-kicker">CATÁLOGO MÉDICO</span><h2>Especialidades</h2><p>Configura los servicios, tiempos de atención y precios de consulta.</p></div>
 
       <EspecialidadForm
         especialidadSeleccionada={especialidadSeleccionada}
@@ -129,7 +130,7 @@ function EspecialidadesPage() {
       )}
 
       {cargando ? (
-        <p>Cargando especialidades...</p>
+        <p className="loading-state">Cargando especialidades...</p>
       ) : (
         <EspecialidadTable
           especialidades={especialidades}

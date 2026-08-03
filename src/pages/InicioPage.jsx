@@ -1,13 +1,14 @@
-function InicioPage() {
-  return (
-    <>
-      <h2>Inicio</h2>
-
-      <p>
-        Bienvenido al sistema de citas médicas.
-      </p>
-    </>
-  );
-}
-
+import { Link } from "react-router-dom";
+import "./Dashboard.css";
+const Icon=({children})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{children}</svg>;
+function InicioPage(){return <section className="page-section dashboard">
+  <div className="dashboard-hero"><div><span className="eyebrow">PANEL GENERAL</span><h2>Resumen de operaciones</h2><p>Bienvenido al sistema de gestión. Consulta y administra la actividad de la clínica.</p></div><div className="hero-date"><Icon><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></Icon><span>Centro de control</span><strong>Gestión médica</strong></div></div>
+  <div className="stats-grid">
+    <Link to="/pacientes" className="stat-card"><span className="stat-icon blue"><Icon><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></Icon></span><div><p>Pacientes registrados</p><strong>—</strong><small>Ver todos los pacientes <b>→</b></small></div></Link>
+    <Link to="/especialidades" className="stat-card"><span className="stat-icon violet"><Icon><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12h6M12 9v6"/></Icon></span><div><p>Especialidades</p><strong>—</strong><small>Gestionar especialidades <b>→</b></small></div></Link>
+    <Link to="/citas" className="stat-card"><span className="stat-icon amber"><Icon><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="m9 16 2 2 4-4"/></Icon></span><div><p>Citas del día</p><strong>—</strong><small>Revisar agenda <b>→</b></small></div></Link>
+    <Link to="/citas" className="stat-card"><span className="stat-icon green"><Icon><path d="M3 3v18h18"/><path d="m7 16 4-5 4 3 5-7"/></Icon></span><div><p>Total de citas</p><strong>—</strong><small>Consultar historial <b>→</b></small></div></Link>
+  </div>
+  <div className="dashboard-grid"><div className="quick-card card"><div className="section-title"><div><h3>Accesos rápidos</h3><p>Operaciones frecuentes del sistema</p></div></div><div className="quick-links"><Link to="/pacientes"><span>＋</span><div><strong>Nuevo paciente</strong><small>Registrar información personal</small></div><b>→</b></Link><Link to="/especialidades"><span>✦</span><div><strong>Nueva especialidad</strong><small>Configurar servicio médico</small></div><b>→</b></Link><Link to="/citas"><span>⌁</span><div><strong>Programar cita</strong><small>Agendar una nueva consulta</small></div><b>→</b></Link></div></div><div className="system-card card"><span className="system-icon"><Icon><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></Icon></span><h3>Sistema operativo</h3><p>Todos los módulos se encuentran disponibles y listos para gestionar la atención.</p><div className="system-status"><i/> Servicios activos</div></div></div>
+</section>}
 export default InicioPage;

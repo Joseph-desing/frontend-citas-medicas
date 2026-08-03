@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./PacienteForm.css";
 
 const formularioInicial = {
   cedula: "",
@@ -58,7 +59,7 @@ function PacienteForm({
   }
 
   return (
-    <form onSubmit={manejarEnvio}>
+    <form className="entity-form paciente-form" onSubmit={manejarEnvio}>
       <h3>
         {pacienteSeleccionado
           ? "Editar paciente"
@@ -134,15 +135,15 @@ function PacienteForm({
         onChange={manejarCambio}
       />
 
-      <button type="submit">
+      <div className="form-actions"><button type="submit" className="btn-primary">
         {pacienteSeleccionado ? "Actualizar" : "Guardar"}
       </button>
 
       {pacienteSeleccionado && (
-        <button type="button" onClick={manejarCancelacion}>
+        <button className="btn-secondary" type="button" onClick={manejarCancelacion}>
           Cancelar
         </button>
-      )}
+      )}</div>
     </form>
   );
 }

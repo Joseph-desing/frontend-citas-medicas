@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./EntityPages.css";
 
 import PacienteForm from "../components/PacienteForm.jsx";
 import PacienteTable from "../components/PacienteTable.jsx";
@@ -109,8 +110,8 @@ function PacientesPage() {
   }
 
   return (
-    <section>
-      <h2>Pacientes</h2>
+    <section className="page-section entity-page">
+      <div className="page-heading"><span className="page-kicker">GESTIÓN CLÍNICA</span><h2>Pacientes</h2><p>Administra la información y los datos de contacto de tus pacientes.</p></div>
 
       <PacienteForm
         pacienteSeleccionado={pacienteSeleccionado}
@@ -127,7 +128,7 @@ function PacientesPage() {
       )}
 
       {cargando ? (
-        <p>Cargando pacientes...</p>
+        <p className="loading-state">Cargando pacientes...</p>
       ) : (
         <PacienteTable
           pacientes={pacientes}
